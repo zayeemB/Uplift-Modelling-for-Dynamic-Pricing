@@ -44,7 +44,11 @@ def process(df):
 
     # Feature Encoding (X)
     X_raw = df_clean[['recency', 'history', 'mens', 'womens', 'zip_code', 'newbie', 'channel']]
-    X = pd.get_dummies(X_raw, drop_first=True).astype(float).values
+    X = pd.get_dummies(X_raw, drop_first=True).astype(float)
+
+    print(X.head())
+
+    X = X.values
 
     print(f"\nPreprocessed features shape: {X.shape}")
     print(f"Treatment group size: {sum(t == 1)} | Control group size: {sum(t == 0)}", end="\n\n\n")

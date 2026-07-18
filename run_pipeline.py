@@ -8,6 +8,7 @@ from sklift.metrics import qini_auc_score, qini_curve
 from sklift.viz import plot_qini_curve
 
 import matplotlib.pyplot as plt
+import joblib
     
 
 
@@ -15,7 +16,7 @@ df = load_data()
 X, y, t = process(df)
 
 X_train, X_test, y_train, y_test, t_train, t_test = \
-    train_test_split(X, y, t, test_size=0.15, train_size=0.85)
+    train_test_split(X, y, t, test_size=0.15, train_size=0.85, random_state=42)
 
 baseline_mask = (t_train == 0)
 
@@ -62,7 +63,7 @@ disp = plot_qini_curve(
     uplift=cate_predictions, 
     treatment=t_test, 
     random=True, 
-    perfect=False,
+    perfect=True,
     name=f"Uplift Model (AUQC = {auqc:.3f})"
 )
 
@@ -71,4 +72,7 @@ plt.legend(loc="lower right")
 # Use tight_layout to ensure no labels or titles get cropped
 plt.title("Uplift Model Evaluation: Qini Curve")
 plt.tight_layout()
-plt.savefig("./metrics/qini_curve.png")
+plt.savefig("./metrics/qini_curve_perfet.png")
+
+joblib.dump(model_0, 'model_0.joblib')
+joblib.dump(model_1, 'model_1.joblib')

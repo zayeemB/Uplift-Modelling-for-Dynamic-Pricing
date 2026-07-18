@@ -1,4 +1,6 @@
 data/
+model_0.joblib
+model_1.joblib
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
