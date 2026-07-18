@@ -1,4 +1,8 @@
 import pandas as pd
+import numpy as np
+from pathlib import Path
+
+DATA_PATH = "./data/processed/hillstrom.npz"
 
 def process(df):
     """
@@ -21,6 +25,13 @@ def process(df):
         t: a np array representing the treatment received (0: E-Main, 1: No E-Mail)
     """
 
+    file_path = Path(DATA_PATH)
+
+    if file_path.is_file():
+        print("Preprocessed data already saved, loading from directory...")
+        data = np.load(DATA_PATH)
+        return data['X'], data['y'], data['t']
+
     #  Drop the Mens E-Mail cohort to isolate the Causal Effect of the Womens E-Mail
     df_clean = df[df['segment'] != 'Mens E-Mail'].copy()
 
@@ -36,6 +47,7 @@ def process(df):
     X = pd.get_dummies(X_raw, drop_first=True).astype(float).values
 
     print(f"\nPreprocessed features shape: {X.shape}")
-    print(f"Treatment group size: {sum(t == 1)} | Control group size: {sum(t == 0)}")
+    print(f"Treatment group size: {sum(t == 1)} | Control group size: {sum(t == 0)}", end="\n\n\n")
 
+    np.savez(DATA_PATH, X=X, y=y, t=t)
     return X, y, t

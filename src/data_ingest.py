@@ -25,7 +25,7 @@ def load_data():
         df.to_csv(RAW_DATA_PATH, index=False)
 
     print("\nFirst 5 rows of data:")
-    print(df.head())
+    print(df.head(), end="\n\n\n")
 
     return df
 
