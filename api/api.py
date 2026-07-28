@@ -66,3 +66,4 @@ def predict_uplift(customer: CustomerData):
         
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+    
